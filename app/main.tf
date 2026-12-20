@@ -15,49 +15,36 @@ provider "aws" {
   }
 }
 
-resource "aws_security_group" "web_sg" {
-  name        = "cloudsec-web-sg"
-  description = "Allow HTTP and SSH inbound traffic"
-
-  ingress {
-    description = "HTTP"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    description = "SSH"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["10.0.0.0/16"]
-  }
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+variable "environment" {
+  type = string
 }
 
-resource "aws_instance" "web" {
-  ami                    = "ami-0c55b159cbfafe1f0"
-  instance_type          = "t3.micro"
-  vpc_security_group_ids = [aws_security_group.web_sg.id]
+variable "instance_type" {
+  type = string
+}
 
-  tags = {
-    Name        = "cloudsec-web-server"
-    Environment = "dev"
-  }
+moved {
+  from = aws_security_group.web_sg
+  to   = module.web.aws_security_group.web_sg
+}
+
+moved {
+  from = aws_instance.web
+  to   = module.web.aws_instance.web
+}
+
+module "web" {
+  source        = "../modules/web-server"
+  name_prefix   = "cloudsec"
+  environment   = var.environment
+  ami_id        = "ami-0c55b159cbfafe1f0"
+  instance_type = var.instance_type
 }
 
 output "instance_id" {
-  value = aws_instance.web.id
+  value = module.web.instance_id
 }
 
 output "security_group_id" {
-  value = aws_security_group.web_sg.id
+  value = module.web.security_group_id
 }
