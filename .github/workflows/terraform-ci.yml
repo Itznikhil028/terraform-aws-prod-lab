@@ -43,3 +43,11 @@ jobs:
         run: |
           tflint --init
           tflint --recursive
+- name: Run Trivy IaC Scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'config'
+          scan-ref: '.'
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL,HIGH'
