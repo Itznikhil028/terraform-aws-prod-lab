@@ -43,7 +43,8 @@ jobs:
         run: |
           tflint --init
           tflint --recursive
-- name: Run Trivy IaC Scan
+
+      - name: Run Trivy IaC Scan
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'config'
