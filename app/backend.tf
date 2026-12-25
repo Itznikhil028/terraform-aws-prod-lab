@@ -10,7 +10,6 @@ terraform {
 
   backend "s3" {
     bucket                      = "cloudsec-tf-state-local"
-    key                         = "app/terraform.tfstate"
     region                      = "ap-south-1"
     dynamodb_table              = "cloudsec-tf-locks"
     encrypt                     = true
