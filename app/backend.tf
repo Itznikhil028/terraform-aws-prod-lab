@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.5.0"
+  required_version = ">= 1.10.0"
 
   required_providers {
     aws = {
@@ -11,7 +11,7 @@ terraform {
   backend "s3" {
     bucket                      = "cloudsec-tf-state-local"
     region                      = "ap-south-1"
-    dynamodb_table              = "cloudsec-tf-locks"
+    use_lockfile                = true
     encrypt                     = true
     skip_credentials_validation = true
     skip_metadata_api_check     = true
@@ -19,8 +19,7 @@ terraform {
     use_path_style              = true
 
     endpoints = {
-      s3       = "http://localhost:4566"
-      dynamodb = "http://localhost:4566"
+      s3 = "http://localhost:4566"
     }
   }
 }

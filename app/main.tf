@@ -15,14 +15,6 @@ provider "aws" {
   }
 }
 
-variable "environment" {
-  type = string
-}
-
-variable "instance_type" {
-  type = string
-}
-
 moved {
   from = aws_security_group.web_sg
   to   = module.web.aws_security_group.web_sg
@@ -35,9 +27,9 @@ moved {
 
 module "web" {
   source        = "../modules/web-server"
-  name_prefix   = "cloudsec"
+  name_prefix   = var.name_prefix
   environment   = var.environment
-  ami_id        = "ami-0c55b159cbfafe1f0"
+  ami_id        = var.ami_id
   instance_type = var.instance_type
 }
 
